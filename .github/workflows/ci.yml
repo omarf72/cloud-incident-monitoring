@@ -48,7 +48,7 @@ jobs:
         run: ./mvnw --batch-mode clean verify
 
   frontend:
-    name: Frontend - Lint and build
+    name: Frontend - Lint, test, and build
     runs-on: ubuntu-24.04
 
     steps:
@@ -69,6 +69,10 @@ jobs:
       - name: Run ESLint
         working-directory: frontend
         run: npm run lint
+
+      - name: Run frontend tests
+        working-directory: frontend
+        run: npm run test
 
       - name: Build frontend
         working-directory: frontend
